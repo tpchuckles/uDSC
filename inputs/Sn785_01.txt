@@ -1,0 +1,27 @@
+# DEFINE THE EXPERIMENTAL PARAMETERS
+fm=5000 ; nCycles=1			# Hz , (unitless). 1/fm = cycle duration. for pulsed waveform, fm should be pulserate
+rpu=30e-6/2 ; rpr=1e-6/2	# m. probe is used for weighted averaging of surface temperature
+PT=.250 ; dt=1				# W , s. dt will be updated automatically based on Von Neumann stability criterion
+epsilon=.5					# (unitless). emissivity, used for radiation and laser absorption
+waveform="square" ; duty = 10e-6*fm # duty cycle (calculated from 10 us pulse duration)
+T_init=300					# K
+Po=PT*duty					# Po is the "average laser power"
+
+# DEFINE THE THERMAL PROPERTIES
+Tm = 231.93+273.15	# C --> K. https://www.tainstruments.com/pdf/literature/TN11.pdf
+rho = 7.289			# g/cm³ https://en.wikipedia.org/wiki/Tin
+h = 60.6*rho*1e6	# J/g * g/cm³ * cm³/m³ = J/m³ https://www.tainstruments.com/pdf/literature/TN11.pdf
+C = 0.2177*rho*1e6	# J/g/K * g/cm³ * cm³/m³ = J/m³/K https://www.engineersedge.com/materials/specific_heat_capacity_of_metals_13259.htm
+th = .05*1e-3		# Stephen says 0.05 mm thick film
+K = 66.8			# W/m/K. https://en.wikipedia.org/wiki/Tin
+
+# C (J/m³/K) , Ky (W/m/K) , d (m)  , Kx (W/m/K) , h (J/m³) , Tm (K)
+tp=[[ C , K , th , "Kz" ,   h  , Tm  ]] 
+
+# DEFINE THE SPATIAL EXTENT AND RESOLUTION (should line up with tp)
+Lx=[150e-6] ; dx=[1e-6]	# BEWARE: HIGH K REQUIRES FINER TIMESTEPS WHICH MAY REQUIRE COURSE SPATIAL RESOLUTION TO ACCOMODATE
+Ly=[th] ; dy=[max(th/100,dx[0])]
+print(dx,dy)
+
+radiationOn=False
+radiationFaces=["z=0","z=inf","r=inf"]

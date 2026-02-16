@@ -1,0 +1,40 @@
+https://medium.com/@lucidlearning314/heat-conduction-equation-in-cylindrical-coordinates-3e26402ee1f8
+1/r*d/dr(r*k*dT/dr)+1/r²*d/dθ(k*dT/dθ)+d/dz(k*dT/dz)+gen=C*dT/dt
+assume invariant about θ
+1/r*d/dr(r*k*dT/dr)+d/dz(k*dT/dz)+gen=C*dT/dt
+expand first term via derivative product rule: d(u*v)/dx=u*dv/dx+v*du/dx
+u=r ; v=dT/dr , du=1, dv=d²T/dr²
+1/r*(r*d²T/dr²+1*dT/dr)+d/dz(k*dT/dz)+gen=C*dT/dt
+simplify and assume Kr,Kz are invariant in r and z
+Kr*d²T/dr²+Kr/r*dT/dr+Kz*d²T/dz²+gen=C*dT/dt
+we can replace a forward-derivative:
+dT/dx=(Tᵢ₊₁-Tᵢ)/Δx
+or backwards:
+dT/dx=(Tᵢ-Tᵢ₋₁)/Δx
+and doubly so:
+d²T/dx²=((Tᵢ₊₁-Tᵢ)/Δx-(Tᵢ-Tᵢ₋₁)/Δx)/Δx
+or simplified:
+d²T/dx²=((Tᵢ₊₁+Tᵢ₋₁-2*Tᵢ)/Δx²
+and the simplified cylindrical expression becomes:
+Kr*((Tᵢ₊₁+Tᵢ₋₁-2*Tᵢ)/Δr²+Kr/r*(Tᵢ₊₁-Tᵢ)/Δr+Kz*((Tⱼ₊₁+Tⱼ₋₁-2*Tⱼ)/Δz²+gen=C*dT/dt
+or in time:
+Tⁿ⁺¹=Tⁿ+C*Δt*[ Kr*((Tᵢ₊₁+Tᵢ₋₁-2*Tᵢ)/Δr²+Kr/r*(Tᵢ₊₁-Tᵢ)/Δr+Kz*((Tⱼ₊₁+Tⱼ₋₁-2*Tⱼ)/Δz²+gen ]
+
+
+
+we can replace:
+d²T/dx²=(Tᵢ₋₁+Tᵢ₊₁-2*Tᵢ)
+and:
+dT/dx=(Tᵢ₋₁-Tᵢ₊₁-2*Tᵢ)
+
+
+
+du/dr=
+
+	#  1/r²*d/dr(r²*k*dT/dr)+1/(r²sin²θ)*d/dϕ(k*dT/dϕ)+1/(r²*sinθ)*d/dθ(sinθ*k*dT/dθ)+gen=C*dT/dt
+	#  1/r²*d/dr(r²*k*dT/dr)+gen=C*dT/dt 	if d/dθ = 0 and d/dϕ = 0
+	#  k*1/r²*d/dr(r²*dT/dr)+gen=C*dT/dt	if uniform properties
+	# looks very similar to:
+	#  k*d²T/dx² + gen = C*dT/dt.
+	# and according to: https://www.physicsforums.com/threads/crank-nicholson-solution-to-the-cylindrical-heat-equation.983173/
+	# we can just replace each Tᵢ₊₁ with Tᵢ₊₁*(1+1/(2*i)) and Tᵢ₋₁ with Tᵢ₋₁*(1-1/(2*i))
