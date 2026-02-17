@@ -1,7 +1,7 @@
 **What is this?**
 This is a finite difference implementation of the heat equation (Fourier's Law, also identical to the diffusion equation) in cylindrical coordinates:
 
-$\frac{dT}{dt}=D_r\;(\frac{d^2T}{dr^2}+\frac{1}{r}\frac{dT}{dr})+D_z \frac{d^2T}{dz^2}$
+$\frac{dT}{dt}=D_r(\frac{d^2T}{dr^2}+\frac{1}{r}\frac{dT}{dr})+D_z \frac{d^2T}{dz^2}$
 
 This code is written in python, intended for modeling of laser heating experiments. By solving in "2.5D" (3D, cylindrical coordinates, axisymmetric about $\theta$), the system can be discretized into a 2D grid, and becomes much more computationally manageable. 
 
