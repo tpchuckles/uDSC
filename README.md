@@ -1,4 +1,5 @@
 **What is this?**
+
 This is a finite difference implementation of the heat equation (Fourier's Law, also identical to the diffusion equation) in cylindrical coordinates:
 
 $\frac{dT}{dt}=D_r(\frac{d^2T}{dr^2}+\frac{1}{r}\frac{dT}{dr})+D_z \frac{d^2T}{dz^2}$
@@ -8,7 +9,9 @@ This code is written in python, intended for modeling of laser heating experimen
 This model captures conductive, radiative, and convective heat flow, and includes latent heat for melting effects. Conductive heat flow has been validated against analytical thermal models (Cahill 2004 DOI 10.1063/1.1819431, via the publicly available implementation found here: github.com/ExSiTE-Lab/TDTR_fitting), and radiation/convection/melting have been validated via Ansys Fluent. 
 
 **How do I run it?**
+
 An input file defines your system. An example is included in the "inputs" folder. 
+
 The code was written with pump-probe laser experiments in mind, although the code can be used for other cases as well. In a pump-probe experiment, one laser heats the sample ("pump"), and a second laser monitors the temperature rise via the thermoreflectance effect ("probe"). The pump beam is typically modulated, allowing lock-in amplification of the low-magnitude thermoreflectance signal. Unlike the analytical model mentioned above, this code solves in the time domain (i.e., calculating flux and updating temperatures across a series of timesteps) meaning single-shot experiments can be easily simulated by simply ensuring the modulation frequency is set to 1 over the time range of interest. Similarly, if the full temperature profile (in time and space: $T(x,t)$) is of interest, then the probe radius does not matter; the calculated probe response is simply the weighted average for the area under the probe beam. 
 
 Basic experimental parameters include: modulation frequency (variable named "fm"), probe radius ("rpr"), pump radius ("rpu"), average pump power ("Po"), modulated waveform ("waveform"), duty cycle ("duty"). 
