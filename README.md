@@ -5,7 +5,7 @@ $\frac{dT}{dt}=D_r(\frac{d^2T}{dr^2}+\frac{1}{r}\frac{dT}{dr})+D_z \frac{d^2T}{d
 
 This code is written in python, intended for modeling of laser heating experiments. By solving in "2.5D" (3D, cylindrical coordinates, axisymmetric about $\theta$), the system can be discretized into a 2D grid, and becomes much more computationally manageable. 
 
-This model captures conductive, radiative, and convective heat flow, and includes latent heat for capturing melting effects. Conductive heat flow has been validated against analytical thermal models (Cahill 2004 DOI 10.1063/1.1819431, via the publicly available implementation found here: github.com/ExSiTE-Lab/TDTR_fitting), and radiation/convection/melting have been validated via Ansys Fluent. 
+This model captures conductive, radiative, and convective heat flow, and includes latent heat for melting effects. Conductive heat flow has been validated against analytical thermal models (Cahill 2004 DOI 10.1063/1.1819431, via the publicly available implementation found here: github.com/ExSiTE-Lab/TDTR_fitting), and radiation/convection/melting have been validated via Ansys Fluent. 
 
 **How do I run it?**
 An input file defines your system. An example is included in the "inputs" folder. 
