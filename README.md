@@ -53,6 +53,6 @@ drop        - used for fitting melt pool dynamics
 options can be strung together: "python3 FD3D.py run,plot,surface inputs/yourInputFile.txt"
 ```
 
-More advanced functionality, like simulation of non-uniform (but still axisymmetric) films, or least-squares fitting to fit properties from data, should be done via separate python scripts which import the relavant functions from FD3D.py. 
+More advanced functionality, like simulation of non-uniform (but still axisymmetric) films, or least-squares fitting to fit properties from data, should be done via separate python scripts which import the relevant functions from FD3D.py. 
 
 
