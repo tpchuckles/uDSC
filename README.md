@@ -32,7 +32,7 @@ tp=[[ 2.42e6     , 180        , 80e-9  , "Kz"       , 0        , 0      ], # h,T
     [ 1.63e6     , 140        , 1      , "Kz"       , 0        , 0      ]] # thickness of "1" means bulk
 ```
 
-The spatial grid is defined by a system size (Lx, Ly) and discretization size (dx, dy), where the code will assemble the grid (Kx,Ky,C,h,Tm at all points on an NxM grid) based on these parameters and the layer thicknesses provided above. For example:
+The spatial grid is defined by a system size (Lx, Ly) and discretization size (dx, dy). The code will assemble the grid (Kx,Ky,C,h,Tm at all points on an NxM grid) based on these parameters and the layer thicknesses provided above. For example:
 
 ```
 Lx = [5e-6,10e-6,90e-6] ; dx = [.25e-6,2e-6,5e-6] # 3 different resolutions radially: fine-res for the first 5 μm where the heating occurs, medium res for the next 10 μm, and course-res for a large region to ensure semi-infinite boundary conditions
