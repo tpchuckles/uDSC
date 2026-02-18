@@ -6,13 +6,21 @@ $\frac{dT}{dt}=D_r(\frac{d^2T}{dr^2}+\frac{1}{r}\frac{dT}{dr})+D_z \frac{d^2T}{d
 
 This code is written in python, intended for modeling of laser heating experiments. By solving in "2.5D" (3D, cylindrical coordinates, axisymmetric about $\theta$), the system can be discretized into a 2D grid, and becomes much more computationally manageable. 
 
-This model captures conductive, radiative, and convective heat flow, and includes latent heat for melting effects. Conductive heat flow has been validated against analytical thermal models (Cahill 2004 DOI 10.1063/1.1819431, via the publicly available implementation found here: github.com/ExSiTE-Lab/TDTR_fitting), and radiation/convection/melting have been validated via Ansys Fluent. 
+This model captures conductive, radiative, and convective heat flow, and includes latent heat for melting effects. Conductive heat flow has been validated against analytical thermal models (Cahill 2004 DOI 10.1063/1.1819431, via the publicly available implementation found here: github.com/ExSiTE-Lab/TDTR_fitting), and radiation/convection/melting have been validated via Ansys Fluent. Accuracy depends on spatial and temporal discretization: 
+$\Delta r$
+,
+$\Delta z$
+,
+$\Delta t$
+, and finer discretization is required for large gradients in thermal properties (e.g. systems with interfaces between high and low thermal conductivity materials).
 
 **How do I run it?**
 
 An input file defines your system. An example is included in the "inputs" folder. 
 
-The code was written with pump-probe laser experiments in mind, although the code can be used for other cases as well. In a pump-probe experiment, one laser heats the sample ("pump"), and a second laser monitors the temperature rise via the thermoreflectance effect ("probe"). The pump beam is typically modulated (cycled on and off at a specified frequency), allowing lock-in amplification of the low-magnitude thermoreflectance signal. Unlike the analytical model mentioned above, this code solves in the time domain (i.e., calculating flux and updating temperatures across a series of timesteps) meaning single-shot experiments can be easily simulated by simply ensuring the modulation frequency is set to 1 over the time range of interest. Similarly, if the full temperature profile (in time and space: $T(x,t)$) is of interest, then the probe radius does not matter; the calculated probe response is simply the weighted average for the area under the probe beam. 
+The code was written with pump-probe laser experiments in mind, although the code can be used for other cases as well. In a pump-probe experiment, one laser heats the sample ("pump"), and a second laser monitors the temperature rise via the thermoreflectance effect ("probe"). The pump beam is typically modulated (cycled on and off at a specified frequency), allowing lock-in amplification of the low-magnitude thermoreflectance signal. Unlike the analytical model mentioned above, this code solves in the time domain (i.e., calculating flux and updating temperatures across a series of timesteps) meaning single-shot experiments can be easily simulated by simply ensuring the modulation frequency is set to 1 over the time range of interest. Similarly, if the full temperature profile (in time and space: 
+$T(x,t)$
+) is of interest, then the probe radius does not matter; the calculated probe response is simply the weighted average for the area under the probe beam. 
 
 Basic experimental parameters include: modulation frequency (variable named "fm"), probe radius ("rpr"), pump radius ("rpu"), average pump power ("Po"), modulated waveform ("waveform"), duty cycle ("duty"). 
 Basic sample properties are defined via a "properties matrix" ("tp") which consists of heat capacity (C), through-plane thermal conductivity (K), layer thickness (th), radial thermal conductivity (set to "Kz" for isotropic), enthalpy of fusion (h), and melting temperature (Tm) for each layer. Thermal boundary resistance can be defined between each layer. An example for the thermal property matrix for an 80 nm aluminum film on silicon might be:
