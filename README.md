@@ -1,6 +1,6 @@
 **What is this?**
 
-This is a finite difference implementation of the heat equation (Fourier's Law, also identical to the diffusion equation) in cylindrical coordinates:
+This is a finite difference implementation of the heat equation (also known as Fourier's Law, and identical to the diffusion equation, aka Fick's Second Law) in cylindrical coordinates:
 
 $\frac{dT}{dt}=D_r(\frac{d^2T}{dr^2}+\frac{1}{r}\frac{dT}{dr})+D_z \frac{d^2T}{dz^2}$
 
