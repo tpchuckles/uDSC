@@ -57,4 +57,5 @@ options can be strung together: "python3 FD3D.py run,plot,surface inputs/yourInp
 
 More advanced functionality, like simulation of non-uniform (but still axisymmetric) films, or least-squares fitting to fit properties from data, should be done via separate python scripts which import the relevant functions from FD3D.py. 
 
-
+**Credit**
+Anyone is free to use this code, no citation required. But if you _do_ use this code, I would love to hear about it. Send me your manuscript and I will add it to the list.
