@@ -1,4 +1,4 @@
-**What is this?**
+# What is this?
 
 This is a finite difference implementation of the heat equation (also known as Fourier's Law, and identical to the diffusion equation, aka Fick's Second Law) in cylindrical coordinates:
 
@@ -16,7 +16,7 @@ $\Delta z$
 $\Delta t$
 , and finer discretization is required for large gradients in thermal properties (e.g. systems with interfaces between high and low thermal conductivity materials).
 
-**How do I run it?**
+# How do I run it?
 
 An input file defines your system. An example is included in the "inputs" folder. 
 
@@ -57,5 +57,6 @@ options can be strung together: "python3 FD3D.py run,plot,surface inputs/yourInp
 
 More advanced functionality, like simulation of non-uniform (but still axisymmetric) films, or least-squares fitting to fit properties from data, should be done via separate python scripts which import the relevant functions from FD3D.py. 
 
-**Credit**
+# Credit
+
 Anyone is free to use this code, no citation required. But if you _do_ use this code, I would love to hear about it. Send me your manuscript and I will add it to the list.
