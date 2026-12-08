@@ -60,3 +60,8 @@ More advanced functionality, like simulation of non-uniform (but still axisymmet
 # Credit
 
 Anyone is free to use this code, no citation required. But if you _do_ use this code, I would love to hear about it. Send me your manuscript and I will add it to the list.
+
+# Publication list
+
+- T. W. Pfeifer "Novel Metrologies of Thermophysical Properties on the Nanoscale" [DOI: 10.18130/x1yz-rd38](https://doi.org/10.18130/x1yz-rd38)
+- L. Shvilberg, T. W. Pfeifer, C. Zhou, Y. K. Choi, DH. Choe, P. E. Hopkins, J. F. Ihlefeld "Electrode and Microstructure Dependence of Oxygen Diffusion in Ferroelectric Hafnium Zirconium Oxide Thin Films" [DOI: 10.1002/adfm.75835](https://doi.org/10.1002/adfm.75835)
